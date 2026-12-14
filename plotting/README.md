@@ -33,7 +33,7 @@ figure; ax = axes; rocket3dModel(ax);
 axis equal; view(3); grid on
 ```
 
-Then run an entry script and call `generate_landing_animation(rocket)` to export the solved trajectory. See `media/README.md` to convert the video to a README GIF. Generated JSON, MAT, and original model assets are ignored by Git.
+Then run an entry script and call `generate_landing_animation(rocket)` to export the solved trajectory. Use the FFmpeg command below to convert the video to a README GIF. Generated JSON, MAT, and original model assets are ignored by Git.
 
 ## Original reference-asset converter
 
@@ -46,3 +46,11 @@ node plotting/convert_saturn_asset.cjs model.fbx model.blend plotting/rocket_mod
 It expects the reference Saturn V asset's FBX 7.4 geometry/material layout and the packed body-paint PNG in its Blender file. It uses Node.js built-ins and does not launch Blender or MATLAB. It is not a general OBJ/STL converter; use the Blender workflow above for other models. Other material colors are approximations. Both source files are required; they are not distributed with this repository.
 
 The general Blender exporter and specialized reference converter are alternative routes to the same optional MATLAB model. Credit and license obligations for your chosen asset apply to the model and rendered media.
+
+## README GIF conversion
+
+From the repository root, run:
+
+```text
+ffmpeg -i outputs/landing_animation.mp4 -filter_complex "[0:v]fps=10,scale=800:-1:flags=lanczos,split[a][b];[a]palettegen=max_colors=96:stats_mode=diff[p];[b][p]paletteuse=dither=bayer:bayer_scale=3:diff_mode=rectangle" -loop 0 -y media/landing_animation.gif
+```
