@@ -32,7 +32,7 @@ problem.r_T = [-14;0;0] /DU;
 
 % Boundary Conditions
 problem.N_r_0 = [200;150;150] /DU;
-problem.N_v_0 = [-50;40;10]  /(DU/TU); % 2D In-Plane problem value
+problem.N_v_0 = [-50;40;10]  /(DU/TU); % Example initial velocity; edit the state vectors for the scenario.
 
 problem.N_r_f = -problem.r_T; % Fixed
 problem.N_v_f = [0;0;0] /(DU/TU); % Fixed
@@ -47,42 +47,21 @@ problem.X0 = [problem.m_wet; problem.N_r_0; problem.N_v_0; problem.q_BN_0; probl
 problem.Xf = [problem.m_dry; problem.N_r_f; problem.N_v_f; problem.q_BN_f; problem.B_omega_f];
 
 % Optimization Settings
+optimization.weights_nu = 1e3;
+optimization.weights_Del = 1e1;
+optimization.weights_Del_sigma = 1e-1;
+optimization.nu_tol = 1e-10;
+optimization.Del_tol = 1e-3;
 optimization.max_iter = 30;
 optimization.nodes = 50;
-optimization.weights_nu = 1e3;
-optimization.nu_tol = 1e-10;
-optimization.predicted_cost_change_precision = 1e-1;
-optimization.rho0 = 0.04;
-optimization.rho1 = 0.25;
-optimization.rho2 = 0.75;
-optimization.alpha = 1.5;
-optimization.beta = 1.5;
-
-optimization.trustMode = "scalar"; % Switch to "scalar" or "componentwise".
-
-% If scalar
-optimization.scalarTrustRadius = 50;
-
-% If componentwise
-Trust_radius_mass = 4000/MU;
-Trust_radius_pos = [20; 10; 10]/DU;
-Trust_radius_vel = [10; 5; 5]/(DU/TU);
-Trust_radius_quaternions = [0.7; 0.7; 0.1; 0.1];
-Trust_radius_omega = [deg2rad(0.1); deg2rad(1); deg2rad(1)]/TU;
-optimization.Trust_radius_states = [Trust_radius_mass; Trust_radius_pos; Trust_radius_vel; Trust_radius_quaternions; Trust_radius_omega];
-optimization.Trust_radius_control = [500000; 50000; 50000]/(MU*DU/TU^2);
-optimization.Trust_radius = [optimization.Trust_radius_states; optimization.Trust_radius_control];
-optimization.Trust_radius_tof = 10;
-optimization.Trust_radius_min = 1e-6;
-
-
 
 % Run Successive Convexification Loop
 [X_final, U_final, tof_final, X_hat_end, A_bar, B_bar, C_bar, Sigma_bar, z_bar] = ...
-    runSCvx_AdaptiveTrust(problem, optimization);
+    runSCvx(problem, optimization);
 
 % Nonlinear propagation checks
-NLCheck = checkNonlinear(full(X_final), full(U_final), tof_final, problem, DU, MU, TU);
+NLcheck = checkNonlinear(full(X_final), full(U_final), tof_final, problem, DU, MU, TU);
+rocket = struct('X_final',X_final,'U_final',U_final,'tof_final',tof_final,'problem',problem,'DU',DU,'MU',MU,'TU',TU);
 
 
 %% Figures and animation

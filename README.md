@@ -1,39 +1,44 @@
 # 6-DOF Rocket Powered Landing with Successive Convexification
 
-> Private development repository. This project is being prepared for a possible public release; media, third-party asset terms, citation metadata, and reuse terms are still under review.
+> Private development repository. Public release is paused until the owner has reviewed the repository manually.
 
-This project studies free-final-time six-degree-of-freedom rocket powered landing using successive convexification. Four MATLAB entry scripts select in-plane or out-of-plane cases with static or adaptive trust-region workflows.
+This MATLAB project studies free-final-time six-degree-of-freedom powered landing using successive convexification. Two entry scripts provide the static and adaptive trust-region workflows. Both use the same three-dimensional example configuration and can be adapted by changing the state and control dimensions consistently throughout the model.
 
-## Planned overview
+## Landing animation
 
-The final README will lead with a short landing animation, then compare representative in-plane and out-of-plane trajectories and selected state/control histories. Each visual will identify the scenario and solver run, include a caption and alt text, and be generated from documented scripts where possible. A compact GIF preview will appear inline; larger MP4 files will be linked from a tagged release.
+The clip below shows the vehicle attitude, descent path, target, and selected telemetry from the supplied landing run.
+
+<video controls width="100%" poster="media/landing_animation_preview.png">
+  <source src="media/landing_animation.mp4" type="video/mp4">
+  Your browser does not support inline video. [Open the MP4](media/landing_animation.mp4).
+</video>
+
+[View or download the full-resolution MP4](media/landing_animation.mp4). The animation is approximately 18 seconds at 1080p and 30 frames per second. It was supplied from the AERO 6360 final-project working folder; the exact solver settings for the rendered run have not yet been confirmed.
 
 ## Contents
 
-- `runInPlane.m`, `runOutPlane.m`: static trust-region entry points.
-- `runInPlane_AdaptiveTrust.m`, `runOutPlane_AdaptiveTrust.m`: adaptive trust-region entry points.
+- [`run_static_trust_region.m`](run_static_trust_region.m): successive convexification with a fixed trust-region strategy.
+- [`run_adaptive_trust_region.m`](run_adaptive_trust_region.m): successive convexification with adaptive trust-region updates.
 - `dynamics/`, `optimization/`, `checks/`, and `plotting/`: MATLAB implementation and diagnostics.
-- `report.pdf`: submitted course report; included for private development and not yet reviewed for public release.
+- [`plotting/generate_landing_animation.m`](plotting/generate_landing_animation.m): creates a video from the `rocket` result struct left in the workspace by either entry script.
+- [`plotting/check_landing_animation.m`](plotting/check_landing_animation.m): interactive preview and sampled frame export.
+- `report.pdf`: submitted course report; retained in this private repository pending review.
 
-## Requirements and setup
+## Requirements and use
 
-MATLAB, CVX, and a supported solver configured for CVX. Solver licensing is separate from this project's terms. Review each entry script's settings before running; no long optimization is launched automatically.
+Use MATLAB, CVX, and a solver supported by your CVX installation. Solver licensing is separate from the project. Add the repository folders (`dynamics`, `optimization`, `plotting`, and `checks`) to the MATLAB path or run an entry script from the repository root. Each script runs an optimization; inspect its settings before starting.
 
-The optional 3D rocket visualization expects a locally prepared `saturnVModel.mat` alongside the plotting code. The original third-party model is not packaged in this starter snapshot. Numerical examples should remain usable without that asset.
+After running an entry script, the resulting `rocket` struct is available for animation:
 
-## Third-party model attribution
+```matlab
+generate_landing_animation(rocket, filename="media/landing_animation.mp4");
+check_landing_animation(rocket);
+```
 
-The Saturn V asset was obtained from the [CGTrader listing “Saturn V rocket LOW POLY”](https://www.cgtrader.com/items/891692/download-page). Before any public release, confirm the creator's preferred name and exact license/credit terms from the download record. If the terms do not permit redistribution, retain an original procedural visualization or omit the third-party model. Any permitted third-party asset and notice will remain separate from the license for original code.
+The visualization includes an original procedural rocket model. The supplied MP4 was rendered using a Saturn V model from the [CGTrader listing “Saturn V rocket LOW POLY”](https://www.cgtrader.com/items/891692/download-page). Before public release, verify the creator’s preferred name and the license and credit wording from the download record. The third-party model is not included in this repository and its terms are separate from any future license for project code.
 
 ## Citation and release status
 
-See [`CITATION.cff`](CITATION.cff) for provisional software citation metadata. Finalize the version and citation with the first reviewed release. No DOI is assigned yet. No open-source license has been selected; all rights remain reserved while ownership, asset terms, and course-sharing permissions are reviewed.
+See [`CITATION.cff`](CITATION.cff) for provisional citation metadata. Finalize the version and citation with a reviewed release. No DOI or open-source code license has been selected. All rights remain reserved while ownership, course-sharing permissions, and asset attribution are reviewed.
 
-## Media checklist
-
-- [ ] 10–30 second MP4 showing landing, target, and vehicle attitude; identify scenario and solver run.
-- [ ] MATLAB script or steps used to generate the animation.
-- [ ] Optional compact GIF preview for the README.
-- [ ] Representative in-plane/out-of-plane comparison and selected state/control plots.
-
-This repository is not ready for public release. Course-sharing approval, third-party rights review, media, dependency details, and clean-clone reproduction remain to be completed.
+This repository remains private pending manual owner review. A public release also requires course-sharing approval, third-party rights review, dependency verification, and clean-clone reproduction.
