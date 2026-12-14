@@ -5,7 +5,7 @@ const path = require('path');
 const zlib = require('zlib');
 
 const folder = process.cwd();
-if (process.argv.length < 4) throw Error('Usage: node tools/convert_saturn_asset.cjs model.fbx model.blend [output.mat]');
+if (process.argv.length < 4) throw Error('Usage: node plotting/convert_saturn_asset.cjs model.fbx model.blend [output.mat]');
 const fbx = fs.readFileSync(path.resolve(process.argv[2]));
 const blend = fs.readFileSync(path.resolve(process.argv[3]));
 

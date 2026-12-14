@@ -10,7 +10,7 @@ The animation works with the procedural model by default. An imported mesh is op
 4. Save the prepared scene as `rocket.blend`. From the repository root, run:
 
 ```text
-blender --background rocket.blend --python tools/export_rocket_mesh.py -- outputs/rocket_mesh.json
+blender --background rocket.blend --python plotting/export_rocket_mesh.py -- outputs/rocket_mesh.json
 ```
 
 Use the path to your Blender executable if `blender` is not on your shell's path. Alternatively, open the exporter in Blender's Scripting workspace and run it; the default output is `rocket_mesh.json` in Blender's current working directory.
@@ -40,7 +40,7 @@ Then run an entry script and call `generate_landing_animation(rocket)` to export
 `convert_saturn_asset.cjs` is the original specialized Node.js converter, adapted to accept explicit paths:
 
 ```text
-node tools/convert_saturn_asset.cjs model.fbx model.blend plotting/rocket_model.mat
+node plotting/convert_saturn_asset.cjs model.fbx model.blend plotting/rocket_model.mat
 ```
 
 It expects the reference Saturn V asset's FBX 7.4 geometry/material layout and the packed body-paint PNG in its Blender file. It uses Node.js built-ins and does not launch Blender or MATLAB. It is not a general OBJ/STL converter; use the Blender workflow above for other models. Other material colors are approximations. Both source files are required; they are not distributed with this repository.

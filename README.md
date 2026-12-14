@@ -73,7 +73,7 @@ generate_landing_animation(rocket, filename="outputs/landing_animation.mp4");
 check_landing_animation(rocket);
 ```
 
-Edit the plotting sections of the entry scripts for diagnostic figures. Edit `plotting/generate_landing_animation.m` for video layout, frame rate, or playback speed, and `plotting/rocket3dModel.m` for vehicle appearance. The renderer uses a procedural rocket by default. To use your own OBJ/STL model, follow [the Blender conversion guide](tools/README.md). An optional converted mesh is loaded automatically when available.
+Edit the plotting sections of the entry scripts for diagnostic figures. Edit `plotting/generate_landing_animation.m` for video layout, frame rate, or playback speed, and `plotting/rocket3dModel.m` for vehicle appearance. The renderer uses a procedural rocket by default. To use your own OBJ/STL model, follow [the Blender conversion guide](plotting/README.md). An optional converted mesh is loaded automatically when available.
 
 The README uses a compact GIF for inline display. See [media/README.md](media/README.md) for the FFmpeg conversion command. High-resolution video exports are generated locally and ignored by Git.
 

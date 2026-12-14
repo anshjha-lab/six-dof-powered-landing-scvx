@@ -1,5 +1,5 @@
 function buildRocketModel(jsonFile)
-%BUILDROCKETMODEL Import the mesh exported by tools/export_rocket_mesh.py.
+%BUILDROCKETMODEL Import the mesh exported by plotting/export_rocket_mesh.py.
 % The mesh uses body +X toward the nose, with the nozzle at X = -14.
     model = jsondecode(fileread(jsonFile));
     vertices = model.vertices;
