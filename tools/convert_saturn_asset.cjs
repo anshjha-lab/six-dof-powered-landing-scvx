@@ -234,4 +234,3 @@ fs.writeFileSync(output, Buffer.concat([
   matMatrix('vertices', vertices), matMatrix('faces', faces),
   matMatrix('faceColors', faceColors)]));
 console.log(`Wrote ${output}: ${vertices.length} vertices, ${faces.length} triangles.`);
-
