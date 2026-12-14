@@ -1,36 +1,14 @@
 # 6-DOF Rocket Powered Landing with Successive Convexification
 
-> Private development repository. Public release is paused until the owner has reviewed it manually.
+Solve free-final-time powered landing with a six-degree-of-freedom rigid-body model and successive convexification. Two entry scripts provide fixed and adaptive trust-region strategies.
 
-This MATLAB project solves a free-final-time, six-degree-of-freedom powered-landing problem using successive convexification. The two entry scripts select the optimization strategy: a fixed trust region or an adaptive trust region. The entry point names denote the optimization strategy; they do not encode a particular geometry configuration.
+![Animated powered landing with vehicle attitude, descent path, and control telemetry](media/landing_animation.gif)
 
-## Landing animation
+*Reference landing animation with vehicle attitude, trajectory, target, and telemetry.* [Static preview](media/landing_animation_preview.png) · [Technical report](report.pdf)
 
-The supplied clip shows vehicle attitude, descent path, target, and selected telemetry.
+## Quick start
 
-<video controls width="100%" poster="media/landing_animation_preview.png">
-  <source src="media/landing_animation.mp4" type="video/mp4">
-  Your browser does not support inline video. [Open the MP4](media/landing_animation.mp4).
-</video>
-
-[Open or download the MP4](media/landing_animation.mp4). It is about 18 seconds, 1080p, and 30 frames per second. It came from the AERO 6360 final-project folder. The exact solver settings and entry script that produced this particular clip have not been confirmed, so the supplied video should be treated as a reference result rather than a guaranteed output of the defaults below.
-
-## Repository map
-
-- `run_static_trust_region.m`: example problem setup, fixed trust-region solve, diagnostics, and plots.
-- `run_adaptive_trust_region.m`: same example setup with adaptive trust-region solve, diagnostics, and plots.
-- `optimization/runSCvx.m` and `optimization/runSCvx_AdaptiveTrust.m`: successive-convexification iteration and trust-region update logic.
-- `dynamics/landingDynamics.m` and `dynamics/dynamicsJacobians.m`: continuous-time model and derivatives.
-- `checks/`: nonlinear propagation and model consistency checks.
-- `plotting/`: landing visualization functions and animation export.
-- `media/`: supplied MP4 and a poster image for the README.
-- `report.pdf`: submitted course report retained in this private repository.
-
-## Requirements and run
-
-Use MATLAB, CVX, and a solver supported by your CVX installation. Configure CVX and its solver once in MATLAB (for example, with `cvx_setup`). Solver licenses are handled separately from this repository.
-
-Open MATLAB in the repository root, then run one workflow:
+Use MATLAB with CVX and a conic solver supported by your CVX installation. Run `cvx_setup` after installing CVX and select an available solver. Open MATLAB in the repository root and run one workflow:
 
 ```matlab
 run_static_trust_region
@@ -38,35 +16,71 @@ run_static_trust_region
 run_adaptive_trust_region
 ```
 
-Each script starts a full optimization, then runs nonlinear checks and creates plots. Inspect the settings before starting. The solved values remain in the MATLAB workspace, including the `rocket` struct used by the animation utilities.
+Each entry script configures the example, solves the trajectory, checks nonlinear propagation, and creates state/control plots and a visualization. No optimization is run when the repository is opened.
 
-To render or inspect a video from a solved workspace:
+The example uses a wet mass of 30,000 kg, dry mass of 22,000 kg, maximum thrust of 800 kN, minimum throttle of 40%, and 50 discretization nodes. Position and velocity are expressed in an Up-East-North inertial frame. The initial position is [200, 150, 150] m and the initial velocity is [−50, 40, 10] m/s.
+
+## Repository structure
+
+| Path | Purpose |
+| --- | --- |
+| `run_static_trust_region.m` | Example setup, fixed trust-region workflow, and plots |
+| `run_adaptive_trust_region.m` | Example setup, adaptive trust-region workflow, and plots |
+| `optimization/` | Convex subproblems, discretization, iteration, and trust updates |
+| `dynamics/` | Nonlinear equations, analytical Jacobians, and attitude utilities |
+| `checks/` | Model, Jacobian, integration, and solution diagnostics |
+| `plotting/` | Vehicle visualization, animation rendering, and frame checks |
+| `media/` | README GIF and PNG preview |
+| `report.pdf` | Derivation and discussion of the method |
+| `CITATION.cff` | Software citation metadata |
+
+## Change the example
+
+Edit the configuration blocks at the top of either entry script. Keep the two scripts' physical settings aligned when comparing the trust-region strategies.
+
+| What to change | Settings or source |
+| --- | --- |
+| Mass, thrust, and propulsion | `wetMass_kg`, `dryMass_kg`, `maxThrust_N`, `minThrottle`, `Isp_s` |
+| Nondimensionalization | `DU` (m), `MU` (kg), `TU` (s); update dimensional conversions consistently |
+| Gravity, inertia, thrust offset | `problem.N_g`, `problem.J_B`, `problem.r_T` |
+| Initial and terminal states | `problem.N_r_0/N_r_f`, `N_v_0/N_v_f`, `q_BN_0/q_BN_f`, `B_omega_0/B_omega_f` |
+| Pointing and path limits | `problem.delta_max`, `theta_max`, `gamma_gs`, `omega_max` |
+| Mesh, tolerances, penalties | `optimization.nodes`, `max_iter`, tolerances, and weights |
+| Adaptive trust strategy | `trustMode`, scalar/componentwise radii, `rho0/rho1/rho2`, `alpha`, and `beta` |
+
+The default model always uses a 14-element state `[mass; position(3); velocity(3); quaternion(4); angular-rate(3)]` and a three-component body-frame thrust control. Quaternions are scalar first. Planar examples can be represented within this model using appropriate boundary conditions. A change to the state dimension requires matching changes in the dynamics, Jacobians, both optimizers, checks, and plots.
+
+To change the equations, start with `dynamics/landingDynamics.m` and `dynamics/dynamicsJacobians.m`. To change the objective, constraints, discretization, or acceptance rules, edit `optimization/runSCvx.m` or `optimization/runSCvx_AdaptiveTrust.m`. Both files contain their convex subproblem implementations as local functions.
+
+## Check a solution
+
+The entry scripts call `checkNonlinear` after solving. Inspect the reported propagation errors and constraint margins as well as the solver's convergence output; reaching the iteration limit alone is not evidence of convergence.
+
+The model/Jacobian check can be run without solving an optimization:
 
 ```matlab
-generate_landing_animation(rocket, filename="media/landing_animation.mp4");
+run("checks/checkModel.m")
+```
+
+The separate `checks/checkSTMIntegration.m` script compares integration approaches with a dense example grid.
+
+## Render and customize media
+
+A solved entry script leaves a `rocket` struct in the workspace. Export a video or sample frames with:
+
+```matlab
+generate_landing_animation(rocket, filename="outputs/landing_animation.mp4");
 check_landing_animation(rocket);
 ```
 
-The animation generator uses an original procedural rocket visualization and does not require the third-party model file. The checked-in MP4 itself was rendered with a Saturn V model from the [CGTrader listing “Saturn V rocket LOW POLY”](https://www.cgtrader.com/items/891692/download-page). Before public release, verify the creator’s preferred name and license/credit wording using the download record. The model is not included in this repository; its rights remain separate from any future code license.
+Edit the plotting sections of the entry scripts for diagnostic figures. Edit `plotting/generate_landing_animation.m` for video layout, frame rate, or playback speed, and `plotting/rocket3dModel.m` for vehicle appearance. The renderer uses a procedural rocket and requires no external model.
 
-## Change the example values
+The README uses a compact GIF for inline display. See [media/README.md](media/README.md) for the FFmpeg conversion command. High-resolution video exports are generated locally and ignored by Git.
 
-Both entry scripts contain parallel setup blocks near the top. Keep these blocks aligned when you want to compare the two trust-region strategies on the same problem.
+The reference animation illustrates a supplied trajectory; its original solver settings are not archived. Re-rendering with the current example produces a new result and uses the procedural vehicle rather than the reference clip's Saturn V mesh.
 
-- **Units and vehicle properties:** edit `DU`, `MU`, `TU`, `Isp_s`, `wetMass_kg`, `dryMass_kg`, `maxThrust_N`, and `minThrottle`.
-- **Environment and constraints:** edit the `problem.*` assignments for gravity, thrust limits, pointing and glide-slope limits, inertia, and thrust offset.
-- **Initial and terminal conditions:** edit `problem.N_r_0`, `problem.N_v_0`, `problem.q_BN_0`, `problem.B_omega_0` and their terminal counterparts. Update `problem.X0` and `problem.Xf` consistently.
-- **Mesh and convergence:** edit `optimization.nodes`, `optimization.max_iter`, tolerances, and penalty weights.
-- **Trust-region behavior:** in the adaptive entry script, edit `optimization.trustMode`, trust radii, and the `rho0/rho1/rho2/alpha/beta` acceptance/update parameters. The static workflow settings are passed to `runSCvx`; its convex subproblem and trust model are implemented in `optimization/runSCvx.m`.
+## Attribution and citation
 
-The current dynamics use a 14-element state `[mass; position(3); velocity(3); quaternion(4); angular-rate(3)]` and a 3-element thrust control. No entry filename is tied to a particular planar case. To change the state or control dimension or alter the physical model, update the state packing and matching dimensions together in `dynamics/landingDynamics.m`, `dynamics/dynamicsJacobians.m`, both optimization implementations, the CVX subproblem code within the optimization files, the checks, and the plotting code. Changing only the initial-condition vectors is not enough.
+The Saturn V mesh visible in the reference GIF/PNG came from the [CGTrader listing “Saturn V rocket LOW POLY”](https://www.cgtrader.com/items/891692/download-page). Its creator credit and license terms must be taken from the original download record; no creator name or redistribution permission is asserted here. The mesh itself is not distributed.
 
-## Figures and animation controls
-
-The entry scripts contain the inline diagnostic plots after the solver call. Adjust those plot sections for labels, views, or displayed histories. Edit `plotting/generate_landing_animation.m` for video resolution, frame rate, playback speed, and telemetry layout; its output defaults to `media/landing_animation.mp4`. Edit `plotting/rocket3dModel.m` for the procedural vehicle appearance. `plotting/check_landing_animation.m` provides a preview and frame samples.
-
-## Citation and release status
-
-See [`CITATION.cff`](CITATION.cff) for provisional citation metadata. Finalize it with a reviewed release; no DOI or code license has been selected. All rights remain reserved while authorship, course-sharing approval, and third-party attribution are reviewed.
-
-This repository remains private pending manual owner review. The animation’s exact solve provenance is still unknown, and CVX/solver setup and a clean-clone run still need to be checked before a public release.
+Use [CITATION.cff](CITATION.cff) to cite the software. No DOI has been assigned. See [COPYRIGHT.md](COPYRIGHT.md) for reuse terms; dependencies and third-party assets retain their own terms.

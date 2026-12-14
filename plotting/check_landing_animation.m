@@ -1,7 +1,7 @@
 function check_landing_animation(rocket)
-% Run after the main script has produced rocket. Writes a short preview and
-% three decoded frames beside this file for visual inspection.
-folder = fileparts(mfilename('fullpath'));
+%CHECK_LANDING_ANIMATION Verify export and sample three frames of a solved run.
+% Run after an entry script has produced rocket. Outputs go to outputs/.
+folder = fullfile(fileparts(fileparts(mfilename('fullpath'))),'outputs');
 filename = fullfile(folder,'landing_preview.mp4');
 fps = 6;
 lastwarn('');

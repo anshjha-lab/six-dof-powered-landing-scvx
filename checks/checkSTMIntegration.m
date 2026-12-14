@@ -17,7 +17,7 @@ problem.T_max = 800000 /(MU*DU);
 problem.T_min = problem.T_max*0.3;
 
 problem.N_r_0 = [1000;200;0] /DU;
-problem.N_v_0 = [-50;0;0]  /DU; % 2D In-Plane problem value
+problem.N_v_0 = [-50;0;0]  /DU; % Example initial velocity in the Up-East-North frame
 
 problem.N_r_f = [0;0;0]; % Fixed
 problem.N_v_f = [0;0;0] /DU; % Fixed
@@ -25,7 +25,7 @@ problem.q_BN_0 = [1; 0; 0; 0];
 problem.q_BN_f = [1; 0; 0; 0]; % Fixed
 problem.B_omega_0 = [0;0;0]; % Fixed
 problem.B_omega_f = [0;0;0]; % Fixed
-problem.tof_guess = 20; % Our guess
+problem.tof_guess = 20; % Initial flight-time estimate
 
 nodes = 5000;
 K = 0:1:nodes-1;

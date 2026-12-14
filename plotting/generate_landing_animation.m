@@ -4,7 +4,7 @@ function generate_landing_animation(rocket, options)
 % rocket contains X_final, U_final, tof_final, problem, DU, MU, TU from the run.
 arguments
     rocket (1,1) struct
-    options.filename (1,1) string = fullfile(fileparts(fileparts(mfilename('fullpath'))),'media','landing_animation.mp4')
+    options.filename (1,1) string = fullfile(fileparts(fileparts(mfilename('fullpath'))),'outputs','landing_animation.mp4')
     options.fps (1,1) double {mustBeFinite,mustBePositive} = 30
     options.playback_speed (1,1) double {mustBeFinite,mustBePositive} = 1
 end
@@ -118,6 +118,9 @@ velText = number(telemetry,.045,.12);
 outputFolder = fileparts(options.filename);
 if strlength(outputFolder) == 0
     outputFolder = ".";
+end
+if ~isfolder(outputFolder)
+    mkdir(outputFolder);
 end
 temporaryFile = string(tempname(outputFolder)) + ".mp4";
 writer = VideoWriter(char(temporaryFile),'MPEG-4');

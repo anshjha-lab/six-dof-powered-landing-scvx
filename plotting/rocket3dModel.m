@@ -24,20 +24,20 @@ end
 function addStage(parent,x0,length,radius,color)
     [y,z,x] = cylinder(radius,24);
     x = x0 + length*x;
-    patch('XData',x,'YData',y,'ZData',z,'Parent',parent, ...
+    surf(x,y,z,'Parent',parent, ...
         'FaceColor',color,'EdgeColor','none','FaceLighting','gouraud');
 end
 
 function addNose(parent,x0,length,radius,color)
-    [y,z,x] = cylinder([0 radius],24);
+    [y,z,x] = cylinder([radius 0],24);
     x = x0 + length*x;
-    patch('XData',x,'YData',y,'ZData',z,'Parent',parent, ...
+    surf(x,y,z,'Parent',parent, ...
         'FaceColor',color,'EdgeColor','none','FaceLighting','gouraud');
 end
 
 function addBand(parent,x0,width,radius,color)
     [y,z,x] = cylinder(radius,24);
     x = x0 + width*x;
-    patch('XData',x,'YData',y,'ZData',z,'Parent',parent, ...
+    surf(x,y,z,'Parent',parent, ...
         'FaceColor',color,'EdgeColor','none','FaceLighting','gouraud');
 end

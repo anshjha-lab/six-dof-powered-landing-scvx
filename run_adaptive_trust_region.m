@@ -1,15 +1,18 @@
+%RUN_ADAPTIVE_TRUST_REGION Solve powered landing with adaptive trust updates.
+% Edit the vehicle, boundary-condition, and optimization blocks below.
 clc; clear; close all;
 
-addpath("dynamics\");
-addpath("optimization\");
-addpath("plotting\");
-addpath("checks\");
+projectFolder = fileparts(mfilename('fullpath'));
+addpath(fullfile(projectFolder, 'dynamics'));
+addpath(fullfile(projectFolder, 'optimization'));
+addpath(fullfile(projectFolder, 'plotting'));
+addpath(fullfile(projectFolder, 'checks'));
 
 % Initial Conditions and Successive Convexification Settings
 % Rocket and Body Constraints
-DU = 9.81; % Change this to Planetary Bodies Acceleration
-MU = 10000;
-TU = 1;
+DU = 9.81; % Distance scale (m); gravity is set independently in problem.N_g
+MU = 10000; % Mass scale (kg)
+TU = 1; % Time scale (s)
 Isp_s = 282;
 wetMass_kg = 30000;
 dryMass_kg = 22000;
@@ -41,7 +44,7 @@ problem.q_BN_f = [1; 0; 0; 0]; % Fixed
 problem.B_omega_0 = [0;deg2rad(10);deg2rad(20)]/TU; % Fixed
 problem.B_omega_f = [0;0;0]/TU; % Fixed
 
-problem.tof_guess = 30; % Our guess %%%%%%%
+problem.tof_guess = 30; % Initial flight-time estimate (in scaled time units)
 
 problem.X0 = [problem.m_wet; problem.N_r_0; problem.N_v_0; problem.q_BN_0; problem.B_omega_0];
 problem.Xf = [problem.m_dry; problem.N_r_f; problem.N_v_f; problem.q_BN_f; problem.B_omega_f];
@@ -60,10 +63,10 @@ optimization.beta = 1.5;
 
 optimization.trustMode = "scalar"; % Switch to "scalar" or "componentwise".
 
-% If scalar
+% Radius used when trustMode is "scalar".
 optimization.scalarTrustRadius = 50;
 
-% If componentwise
+% Radii used when trustMode is "componentwise".
 Trust_radius_mass = 4000/MU;
 Trust_radius_pos = [20; 10; 10]/DU;
 Trust_radius_vel = [10; 5; 5]/(DU/TU);

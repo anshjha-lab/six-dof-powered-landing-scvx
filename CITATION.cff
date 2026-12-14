@@ -1,7 +1,6 @@
 cff-version: 1.2.0
 message: >-
-  If you use this software, cite it using the metadata below. This provisional
-  citation will be updated for the first reviewed public release.
+  If you use this software, cite it using the metadata below.
 title: "6-DOF Rocket Powered Landing with Successive Convexification"
 type: software
 authors:
