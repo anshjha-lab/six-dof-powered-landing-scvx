@@ -4,7 +4,7 @@ Solve free-final-time powered landing with a six-degree-of-freedom rigid-body mo
 
 ![Animated powered landing with vehicle attitude, descent path, and control telemetry](media/landing_animation.gif)
 
-*Reference landing animation with vehicle attitude, trajectory, target, and telemetry.* [Static preview](media/landing_animation_preview.png) · [Technical report](report.pdf)
+*Reference landing animation with vehicle attitude, trajectory, target, and telemetry.* [Technical report](report.pdf)
 
 ## Quick start
 
@@ -30,7 +30,7 @@ The example uses a wet mass of 30,000 kg, dry mass of 22,000 kg, maximum thrust 
 | `dynamics/` | Nonlinear equations, analytical Jacobians, and attitude utilities |
 | `checks/` | Model, Jacobian, integration, and solution diagnostics |
 | `plotting/` | Vehicle visualization, animation rendering, and frame checks |
-| `media/` | README GIF and PNG preview |
+| `media/` | README GIF |
 | `report.pdf` | Derivation and discussion of the method |
 | `CITATION.cff` | Software citation metadata |
 
@@ -73,7 +73,7 @@ generate_landing_animation(rocket, filename="outputs/landing_animation.mp4");
 check_landing_animation(rocket);
 ```
 
-Edit the plotting sections of the entry scripts for diagnostic figures. Edit `plotting/generate_landing_animation.m` for video layout, frame rate, or playback speed, and `plotting/rocket3dModel.m` for vehicle appearance. The renderer uses a procedural rocket and requires no external model.
+Edit the plotting sections of the entry scripts for diagnostic figures. Edit `plotting/generate_landing_animation.m` for video layout, frame rate, or playback speed, and `plotting/rocket3dModel.m` for vehicle appearance. The renderer uses a procedural rocket by default. To use your own OBJ/STL model, follow [the Blender conversion guide](tools/README.md). An optional converted mesh is loaded automatically when available.
 
 The README uses a compact GIF for inline display. See [media/README.md](media/README.md) for the FFmpeg conversion command. High-resolution video exports are generated locally and ignored by Git.
 
@@ -81,6 +81,6 @@ The reference animation illustrates a supplied trajectory; its original solver s
 
 ## Attribution and citation
 
-The Saturn V mesh visible in the reference GIF/PNG came from the [CGTrader listing “Saturn V rocket LOW POLY”](https://www.cgtrader.com/items/891692/download-page). Its creator credit and license terms must be taken from the original download record; no creator name or redistribution permission is asserted here. The mesh itself is not distributed.
+The Saturn V mesh visible in the reference GIF came from the [CGTrader listing “Saturn V rocket LOW POLY”](https://www.cgtrader.com/items/891692/download-page). Its creator credit and license terms must be taken from the original download record; no creator name or redistribution permission is asserted here. The mesh itself is not distributed.
 
 Use [CITATION.cff](CITATION.cff) to cite the software. No DOI has been assigned. See [COPYRIGHT.md](COPYRIGHT.md) for reuse terms; dependencies and third-party assets retain their own terms.

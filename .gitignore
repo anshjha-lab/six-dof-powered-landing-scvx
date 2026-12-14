@@ -18,3 +18,12 @@ outputs/
 figures/
 *.mp4
 plotting/landing_*.png
+
+# Optional local model assets
+*.blend
+*.blend1
+*.obj
+*.stl
+*.fbx
+rocket_mesh.json
+outputs/

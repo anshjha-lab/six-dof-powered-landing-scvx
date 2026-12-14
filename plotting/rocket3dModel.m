@@ -2,12 +2,20 @@ function [rocketTransform, plume, plumeShape] = rocket3dModel(ax)
 %ROCKET3DMODEL Draw an original procedural rocket in the body frame.
 % Local +x points toward the nose. No third-party model file is required.
     rocketTransform = hgtransform(ax);
+    meshFile = fullfile(fileparts(mfilename('fullpath')), 'rocket_model.mat');
+    if isfile(meshFile)
+        model = load(meshFile, 'vertices', 'faces', 'faceColors');
+        patch('Faces',model.faces,'Vertices',model.vertices, ...
+            'FaceVertexCData',model.faceColors,'Parent',rocketTransform, ...
+            'FaceColor','flat','EdgeColor','none','FaceLighting','gouraud');
+    else
     addStage(rocketTransform,-14,14,3.1,[.78 .82 .88]);
     addStage(rocketTransform,0,12,2.45,[.88 .90 .92]);
     addStage(rocketTransform,12,10,1.8,[.78 .82 .88]);
     addNose(rocketTransform,22,7,1.8,[.88 .90 .92]);
     addBand(rocketTransform,-1.2,.45,3.18,[.88 .20 .12]);
     addBand(rocketTransform,11.4,.45,2.52,[.88 .20 .12]);
+    end
 
     % Illustrative plume dimensions; its base follows the modeled thrust.
     plumeShape.nozzle = [-14; 0; 0];

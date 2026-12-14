@@ -1,8 +1,8 @@
 # Landing animation
 
-`landing_animation.gif` is the inline README preview: 800 × 450 pixels, approximately 18 seconds at 10 fps, with a 96-color palette. `landing_animation_preview.png` is a static alternative.
+`landing_animation.gif` is the inline README preview: 800 × 450 pixels, approximately 18 seconds at 10 fps, with a 96-color palette.
 
-The GIF was converted from the original high-resolution MP4. Generated MP4 files are excluded from Git. The GIF and PNG retain the reference clip's Saturn V imagery; attribution is recorded in the root README.
+The GIF was converted from the original high-resolution MP4. Generated MP4 files are excluded from Git. The GIF retains the reference clip's Saturn V imagery; attribution is recorded in the root README.
 
 After rendering a new MP4 with `generate_landing_animation`, convert it with FFmpeg from the repository root:
 
